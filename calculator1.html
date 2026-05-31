@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calculator</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background-color: #243b55;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .container{
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            text-align:center;
+            width:300px;
+        }
+
+        h1{
+            margin-bottom:20px;
+            color:#243b55;
+        }
+
+        .result{
+            background:#f2f2f2;
+            padding:15px;
+            border-radius:8px;
+            font-size:18px;
+            line-height:2;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Calculator</h1>
+
+        <div class="result" id="output"></div>
+
+    </div>
+
+    <script>
+
+        function calculate(num1, num2, operator){
+
+            switch(operator){
+
+                case '+':
+                    return num1 + num2;
+
+                case '-':
+                    return num1 - num2;
+
+                case '*':
+                    return num1 * num2;
+
+                case '/':
+                    return num1 / num2;
+
+                default:
+                    return "Invalid";
+            }
+        }
+
+        document.getElementById("output").innerHTML =
+        `
+            Addition = ${calculate(10,5,'+')} <br>
+            Subtraction = ${calculate(10,5,'-')} <br>
+            Multiplication = ${calculate(10,5,'*')} <br>
+            Division = ${calculate(10,5,'/')}
+        `;
+
+    </script>
+
+</body>
+</html>
